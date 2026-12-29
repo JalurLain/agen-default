@@ -1,0 +1,22 @@
+# Secret & data runtime — jangan pernah commit
+.env
+backend/.env
+backend/data/
+data/
+*.keystore
+.register-secret
+token.txt
+pairing*.txt
+
+# Build & artefak
+build/
+dist/
+*.apk
+*.aab
+*.tar.gz
+toolchain/
+
+# Editor/OS
+.DS_Store
+.idea/
+*.iml

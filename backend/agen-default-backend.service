@@ -1,0 +1,17 @@
+[Unit]
+Description=Agen Default Backend 6.0 (mesin agen untuk APK Agen Default)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/agen-default-backend
+# Sesuaikan path node bila perlu: cek dengan `which node` di server (butuh Node >= 18).
+ExecStart=/bin/bash /root/agen-default-backend/run.sh
+Restart=on-failure
+RestartSec=3
+# Konfigurasi dibaca server dari /root/agen-default-backend/.env (mode 600).
+# Token pairing otomatis di /root/agen-default-backend/data/token.txt (mode 600).
+
+[Install]
+WantedBy=multi-user.target

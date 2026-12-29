@@ -1,0 +1,17 @@
+[Unit]
+Description=Agen Default Backend 6.0 - Cloudflare Tunnel HTTPS publik
+After=network-online.target agen-default-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/agen-default-backend
+# start-tunnel.sh membaca .env (PORT, CLOUDFLARE_TUNNEL_TOKEN opsional),
+# mengunduh cloudflared resmi bila belum ada, menulis URL publik ke
+# data/tunnel-url.txt, dan me-restart cloudflared bila mati.
+ExecStart=/bin/bash /root/agen-default-backend/start-tunnel.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

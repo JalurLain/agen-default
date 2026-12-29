@@ -1,0 +1,21 @@
+# Contoh config named tunnel Cloudflare (alternatif token env).
+# Cara token (paling mudah, dipakai start-tunnel.sh): buat tunnel di dashboard
+# Cloudflare Zero Trust > Networks > Tunnels, salin token ke .env sebagai
+# CLOUDFLARE_TUNNEL_TOKEN=..., atur Public Hostname di dashboard ke
+# http://127.0.0.1:8787, lalu jalankan ./start-tunnel.sh.
+#
+# Cara config file lokal (tanpa dashboard routing):
+#   cloudflared tunnel login
+#   cloudflared tunnel create agen-default
+#   cloudflared tunnel route dns agen-default agen.contoh-domainmu.com
+#   salin file ini jadi cloudflared-config.yml, isi tunnel + credentials-file,
+#   lalu: cloudflared tunnel --config cloudflared-config.yml run
+# JANGAN commit credentials file / token ke mana pun; simpan mode 600.
+
+tunnel: <tunnel-uuid-dari-cloudflared-tunnel-create>
+credentials-file: /root/.cloudflared/<tunnel-uuid>.json
+
+ingress:
+  - hostname: agen.contoh-domainmu.com
+    service: http://127.0.0.1:8787
+  - service: http_status:404

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jangan pakai <bitmap src=@mipmap/ic_launcher>: di API 26+ itu adaptive-icon
+     XML, bukan bitmap, dan inflasi windowBackground bisa crash sebelum onCreate.
+     Pakai vector foreground langsung sebagai drawable item. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:startColor="#1A1512" android:centerColor="#261E18"
+                android:endColor="#3A2A20" android:angle="270"/>
+        </shape>
+    </item>
+    <item android:width="160dp" android:height="160dp" android:gravity="center"
+        android:drawable="@drawable/ic_launcher_foreground"/>
+</layer-list>
